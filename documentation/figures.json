@@ -1,0 +1,186 @@
+{
+  "status": "Figures supplied from the manuscript under revision.",
+  "processing": "Original PDFs copied byte-for-byte. Preview pages rendered with Poppler; exterior white margins trimmed; exported as lossless WebP. Scientific content and annotations unchanged.",
+  "figures": [
+    {
+      "id": "architecture",
+      "title": "Overall architecture",
+      "source_filename": "Overall Architecture.pdf",
+      "pdf": "docs/assets/figures/architecture.pdf",
+      "pdf_bytes": 317686,
+      "pdf_sha256": "08fd5f08cfc96df82afab7c333fd010fe8764c187b41f33173eda0a6ab6ee075",
+      "preview_crop_pixels": [
+        0,
+        0,
+        3600,
+        2013
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/architecture.webp",
+          "width": 1600,
+          "height": 895,
+          "bytes": 247496,
+          "sha256": "d1005c2119f19d2232bdd2f1cd29ee735e489f6ae3c4de2df4118a27bfb89d68"
+        },
+        {
+          "path": "docs/assets/figures/architecture@2x.webp",
+          "width": 3200,
+          "height": 1789,
+          "bytes": 591752,
+          "sha256": "2e05fbf3f9736cffdc51dd34997fbafbd5ea0e6415080b3b0e88ebb79f86d946"
+        }
+      ]
+    },
+    {
+      "id": "reference-current",
+      "title": "Current and reference RGB–Thermal examples",
+      "source_filename": "reference&current_example.pdf",
+      "pdf": "docs/assets/figures/reference-current.pdf",
+      "pdf_bytes": 222098,
+      "pdf_sha256": "f65461b6ca06f22f910cd5a4b9ed50a70794b5544c86f0e3d94564d44aa762b4",
+      "preview_crop_pixels": [
+        221,
+        297,
+        3399,
+        2243
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/reference-current.webp",
+          "width": 1600,
+          "height": 980,
+          "bytes": 710186,
+          "sha256": "0f0f2e01e59d5a0dc27beb32db84c30bcf77f563908cbd3df5627598a0c91aa3"
+        },
+        {
+          "path": "docs/assets/figures/reference-current@2x.webp",
+          "width": 3200,
+          "height": 1959,
+          "bytes": 1884772,
+          "sha256": "8b2d0dd4898e21fe8b5a0178f6b10de9582912d795011e37300e3fdbcf75d020"
+        }
+      ]
+    },
+    {
+      "id": "stf",
+      "title": "Selective Temporal Fusion",
+      "source_filename": "Selective Temporal Fusion.pdf",
+      "pdf": "docs/assets/figures/stf.pdf",
+      "pdf_bytes": 129777,
+      "pdf_sha256": "33facd4a140479c8d880d434166669b4d9dcd18cbfb8e6e4cbc9f4c6b2a19650",
+      "preview_crop_pixels": [
+        88,
+        424,
+        3597,
+        2207
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/stf.webp",
+          "width": 1600,
+          "height": 813,
+          "bytes": 204438,
+          "sha256": "1341df18987563519d132b8722632cc873749f1ed8d054afd2b3ca715849e955"
+        },
+        {
+          "path": "docs/assets/figures/stf@2x.webp",
+          "width": 3200,
+          "height": 1626,
+          "bytes": 504690,
+          "sha256": "64a2c475b7d0001ff70e74f5c54c64d1866671e5664be4e2aa1dc9d0440049ff"
+        }
+      ]
+    },
+    {
+      "id": "qualitative-comparison",
+      "title": "Detector comparison",
+      "source_filename": "qualitative_comparison_RGBTDronePerson.pdf",
+      "pdf": "docs/assets/figures/qualitative-comparison.pdf",
+      "pdf_bytes": 2122771,
+      "pdf_sha256": "abd520c79234d683e4980a06bf62b7c498904f1d7063e6f0d939e57a5bb43a11",
+      "preview_crop_pixels": [
+        0,
+        0,
+        3600,
+        1656
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/qualitative-comparison.webp",
+          "width": 1600,
+          "height": 736,
+          "bytes": 504134,
+          "sha256": "1564b85ec4f6346af5e5aa839027833a07ddea1f15f6c0937f0762c96e4bc0f9"
+        },
+        {
+          "path": "docs/assets/figures/qualitative-comparison@2x.webp",
+          "width": 3200,
+          "height": 1472,
+          "bytes": 1642616,
+          "sha256": "89f704fb8d64c77e19d35bba7926843e61078b1d90bccb2b8479f4cc951bbc67"
+        }
+      ]
+    },
+    {
+      "id": "qualitative-distillation",
+      "title": "Distillation comparison",
+      "source_filename": "qualitative_distillation_comparison_RGBTDronePerson.pdf",
+      "pdf": "docs/assets/figures/qualitative-distillation.pdf",
+      "pdf_bytes": 2858531,
+      "pdf_sha256": "02ad5807cba8313c4beee1fb78e6df8e558fc4c08f04124cd0359b2e80a93d24",
+      "preview_crop_pixels": [
+        0,
+        0,
+        3600,
+        1326
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/qualitative-distillation.webp",
+          "width": 1600,
+          "height": 589,
+          "bytes": 489856,
+          "sha256": "4c7c406b00e34ebbc6cb9da76ab2271e44b2feb2411868acf8a809cd72fe1ecd"
+        },
+        {
+          "path": "docs/assets/figures/qualitative-distillation@2x.webp",
+          "width": 3200,
+          "height": 1179,
+          "bytes": 1664776,
+          "sha256": "19238f7dfad4718f0df69fd14c1d5e2d1277e621c8227e24ea7c6158ec3b8376"
+        }
+      ]
+    },
+    {
+      "id": "qualitative-threshold",
+      "title": "Reference-screening threshold comparison",
+      "source_filename": "qualitative_threshold_comparison_RGBTDronePerson.pdf",
+      "pdf": "docs/assets/figures/qualitative-threshold.pdf",
+      "pdf_bytes": 2872072,
+      "pdf_sha256": "9592f3d8618dc04fea3d30dbc0c0ab8c9b803d0e181e21af52051c210fa9b4c4",
+      "preview_crop_pixels": [
+        0,
+        0,
+        3600,
+        1326
+      ],
+      "previews": [
+        {
+          "path": "docs/assets/figures/qualitative-threshold.webp",
+          "width": 1600,
+          "height": 589,
+          "bytes": 530814,
+          "sha256": "ffb498a52da79a6532edb288c62d102c7e2c0364364dba8886645d6434e33859"
+        },
+        {
+          "path": "docs/assets/figures/qualitative-threshold@2x.webp",
+          "width": 3200,
+          "height": 1179,
+          "bytes": 1740132,
+          "sha256": "3a2de036fa296cda9308fddfefb2201aa6f9b2c7cece3ae2059868cfae2ad803"
+        }
+      ]
+    }
+  ]
+}

@@ -55,6 +55,7 @@ h1 span { color: var(--blue); }
 .authors { margin: 0 0 4px; color: #243e5b; }
 .authors span { padding-inline: 13px; color: #97a5b6; }
 .affiliation { margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+.release-status { display: inline-flex; align-items: center; gap: 9px; margin: -8px 0 24px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 30px; color: var(--muted); background: #f8fafc; font-size: 12px; }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
 .button {
   display: inline-flex;
@@ -84,6 +85,24 @@ h1 span { color: var(--blue); }
 .architecture figcaption { max-width: 1000px; margin: auto; padding: 8px 15px 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
 .architecture figcaption span { color: var(--ink); font-weight: 650; }
 .figure-link { display: block; margin-bottom: 6px; font-size: 13px; }
+.figure-image-link { display: block; border-radius: 6px; cursor: zoom-in; }
+.figure-actions { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 9px; font-size: 13px; }
+.paper-figure { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.paper-figure img { display: block; width: 100%; height: auto; }
+.paper-figure figcaption { padding: 17px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.paper-figure figcaption strong { color: var(--ink); font-weight: 650; }
+.reference-figure { grid-column: 1 / -1; margin-top: -35px; }
+.method-figure { margin-bottom: 28px; }
+.result-detail { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.result-detail summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 26px; list-style: none; cursor: pointer; background: #f8fafc; }
+.result-detail summary::-webkit-details-marker { display: none; }
+.result-detail summary:focus-visible { outline: 3px solid #6b9ce8; outline-offset: -4px; }
+.result-detail summary strong { display: block; margin-top: 3px; color: var(--ink); font-size: 19px; font-weight: 600; }
+.expand-label { display: flex; align-items: center; gap: 14px; color: var(--blue); font-size: 13px; white-space: nowrap; }
+.expand-label b { font-size: 24px; font-weight: 400; transition: transform .15s; }
+.result-detail[open] .expand-label b { transform: rotate(45deg); }
+.result-detail .paper-figure { border: 0; border-radius: 0; }
+.figure-provenance { margin: 23px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .section { padding-block: 80px; }
 .section h2 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -1.1px; font-weight: 650; }
 .intro { display: grid; grid-template-columns: 1fr 1.2fr; gap: 90px; }
@@ -181,7 +200,7 @@ pre, code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .brand { gap: 8px; font-size: 13px; }
   .brand-mark { width: 26px; height: 26px; font-size: 18px; }
   .nav-links { gap: 15px; font-size: 13px; }
-  .nav-links > a:nth-child(2), .nav-links > a:nth-child(3) { display: none; }
+  .nav-links > a:first-child, .nav-links > a:nth-child(3) { display: none; }
   .hero { padding-top: 48px; padding-bottom: 28px; }
   .hero .eyebrow { font-size: 10px; letter-spacing: 1.25px; }
   h1 { font-size: 42px; letter-spacing: -2px; margin-bottom: 16px; }
@@ -199,6 +218,16 @@ pre, code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .hero-takeaway br { display: none; }
   .architecture { padding: 4px 3px 13px; border-radius: 9px; }
   .architecture figcaption { padding-inline: 13px; font-size: 12px; }
+  .release-status { font-size: 11px; }
+  .paper-figure { padding: 10px; border-radius: 9px; }
+  .paper-figure figcaption { padding: 12px 4px 2px; font-size: 13px; }
+  .reference-figure { margin-top: 0; }
+  .figure-actions { gap: 8px 17px; font-size: 12px; }
+  .result-detail summary { padding: 17px; gap: 12px; }
+  .result-detail summary strong { font-size: 17px; }
+  .result-detail summary .small-label { font-size: 10px; }
+  .expand-label { font-size: 0; gap: 0; }
+  .expand-label b { font-size: 24px; }
   .section { padding-block: 46px; }
   .intro { grid-template-columns: 1fr; gap: 24px; }
   .intro h2 br { display: none; }

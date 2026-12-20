@@ -4,11 +4,49 @@
 SiWoo Kim · SungJu An · Jhonghyun An  
 School of Computing, Gachon University
 
-[Project page](https://loosiu.github.io/Recoverability-KD/) · [Method](documentation/method.md) · [Data](documentation/data.md) · [Training & inference](documentation/training.md) · [한국어 안내](README_KO.md)
+[Project page](https://loosiu.github.io/Recoverability-KD/) · [Paper figures](#paper-figures) · [Method](documentation/method.md) · [Data](documentation/data.md) · [Training & inference](documentation/training.md) · [한국어 안내](README_KO.md)
+
+*Manuscript under revision · Public model implementation and manuscript figures.*
 
 Recoverability-KD trains a temporal Teacher and a current-pair Student together. Selective Temporal Fusion (STF) finds reference features through same-modality and complementary-modality correspondence routes. A spatial selector weights the two reads and a null option. Distillation transfers Teacher information to the Student, which uses **only the current RGB–Thermal pair at inference**.
 
-![Recoverability-KD overview](docs/assets/overview.svg)
+[![Recoverability-KD overall architecture from the manuscript](docs/assets/figures/architecture.webp)](docs/assets/figures/architecture.pdf)
+
+**Overall architecture.** A temporal Teacher learns from current and reference RGB–Thermal pairs. TFD and CQD transfer its representations to the current-pair Student. [Enlarge](docs/assets/figures/architecture@2x.webp) · [Original PDF](docs/assets/figures/architecture.pdf)
+
+## Paper figures
+
+The following figures are from the manuscript under revision. Original predictions, annotations and column labels are preserved; selected examples do not replace dataset-level evaluation. See the [figure gallery](documentation/figures.md) for all six figures and original PDFs.
+
+### Current and reference pairs
+
+[![Reference and current RGB–Thermal pairs with varying viewpoint and scene content](docs/assets/figures/reference-current.webp)](docs/assets/figures/reference-current@2x.webp)
+
+Reference pairs can retain useful evidence or have substantially different scene content. These are input examples, not alignment results. [Original PDF](docs/assets/figures/reference-current.pdf)
+
+### Selective Temporal Fusion
+
+[![RGB and Thermal-guided correspondence routes with bilinear sampling and a three-way spatial selector](docs/assets/figures/stf.webp)](docs/assets/figures/stf@2x.webp)
+
+Both routes read the same reference RGB feature tensor at different locations. One spatial selector controls the two reads and the null option before residual fusion. The Thermal branch is symmetric. [Original PDF](docs/assets/figures/stf.pdf) · [Implementation](temporal/sampling.py)
+
+### Qualitative detector comparison
+
+[![Ground Truth, COXNet, Dual-stream RT-DETR and Ours detections on RGBTDronePerson](docs/assets/figures/qualitative-comparison.webp)](docs/assets/figures/qualitative-comparison@2x.webp)
+
+**Ground Truth → COXNet → Dual-stream RT-DETR → Ours.** Green: correct detections; orange: missed detections; red: false detections. [Original PDF](docs/assets/figures/qualitative-comparison.pdf)
+
+### Distillation comparison
+
+[![Ground Truth, No distillation, TFD only, CQD only and TFD plus CQD](docs/assets/figures/qualitative-distillation.webp)](docs/assets/figures/qualitative-distillation@2x.webp)
+
+**Ground Truth → No distillation → TFD only → CQD only → TFD+CQD.** Selected scenes illustrate the four training settings. [Original PDF](docs/assets/figures/qualitative-distillation.pdf)
+
+### Reference-screening thresholds
+
+[![Ground Truth, Dual-stream RT-DETR and Ours with 15 percent, 12 percent and 10 percent reference-screening thresholds](docs/assets/figures/qualitative-threshold.webp)](docs/assets/figures/qualitative-threshold@2x.webp)
+
+**Ground Truth → Dual-stream RT-DETR → Ours (15%) → Ours (12%) → Ours (10%).** These percentages refer to reference screening during training, not detection-score thresholds. [Original PDF](docs/assets/figures/qualitative-threshold.pdf)
 
 ## Quick start
 
@@ -26,7 +64,7 @@ python tools/download_backbone.py
 
 ## Dataset
 
-Download **RGBTDronePerson** from the authors' [official page](https://nnnnerd.github.io/RGBTDronePerson/) using [Google Drive](https://drive.google.com/drive/folders/1Mi3NXQ-YG1iiIWkPbe3GQoDK68dARMN6?usp=sharing) or [Baidu Netdisk](https://pan.baidu.com/s/10o8WMPPR7MxhpfgXBMNPQQ?pwd=rr7o) (code: `rr7o`). Dataset images and GT annotations stay outside this repository.
+Download **RGBTDronePerson** from the authors' [official page](https://nnnnerd.github.io/RGBTDronePerson/) using [Google Drive](https://drive.google.com/drive/folders/1Mi3NXQ-YG1iiIWkPbe3GQoDK68dARMN6?usp=sharing) or [Baidu Netdisk](https://pan.baidu.com/s/10o8WMPPR7MxhpfgXBMNPQQ?pwd=rr7o) (code: `rr7o`). Full dataset files and GT annotation files stay outside this repository; selected manuscript figures are included above.
 
 Extract the files under one dataset root. The preparation script accepts the original `visible/images` and `infrared/images` layout below, as well as `train/{visible,thermal}` and `val/{visible,thermal}`. Preserve filenames and Thermal-coordinate labels; the reference manifest expects training images `00000.jpg`–`04899.jpg` and validation images `04900.jpg`–`06124.jpg`.
 

@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Recoverability-KD: selective temporal evidence for RGB–Thermal tiny object detection, with current-pair Student deployment. Code, method and reproducible results.">
+  <meta name="description" content="Recoverability-KD: selective temporal evidence for RGB–Thermal tiny object detection. Explore the method, manuscript figures, model code and reproduction guides.">
   <meta name="theme-color" content="#f8fafc">
   <meta property="og:title" content="Recoverability-KD">
   <meta property="og:description" content="Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://loosiu.github.io/Recoverability-KD/assets/overview.svg">
+  <meta property="og:url" content="https://loosiu.github.io/Recoverability-KD/">
+  <meta property="og:image" content="https://loosiu.github.io/Recoverability-KD/assets/figures/architecture.webp">
+  <meta property="og:image:alt" content="Recoverability-KD Teacher–Student architecture from the manuscript">
+  <link rel="canonical" href="https://loosiu.github.io/Recoverability-KD/">
   <title>Recoverability-KD · RGB–T Tiny Object Detection</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -19,7 +22,7 @@
   <header class="site-header">
     <nav class="nav shell" aria-label="Main navigation">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">r<span>k</span></span>Recoverability-KD</a>
-      <div class="nav-links"><a href="#method">Method</a><a href="#implementation">Code map</a><a href="#data">Dataset</a><a class="nav-code" href="https://github.com/loosiu/Recoverability-KD">GitHub</a></div>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Figures</a><a href="#data">Dataset</a><a class="nav-code" href="https://github.com/loosiu/Recoverability-KD">GitHub</a></div>
     </nav>
   </header>
 
@@ -30,9 +33,11 @@
       <p class="paper-title">Recoverability-Guided Temporal Fusion<br class="desktop-break"> for RGB–T Tiny Object Detection</p>
       <p class="authors">SiWoo Kim <span>·</span> SungJu An <span>·</span> Jhonghyun An</p>
       <p class="affiliation">School of Computing, Gachon University</p>
+      <p class="release-status">Manuscript under revision <span aria-hidden="true">·</span> Code &amp; paper figures</p>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/loosiu/Recoverability-KD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
-        <a class="button" href="#reproduce">Get started </a>
+        <a class="button" href="#results">View figures</a>
+        <a class="button" href="#reproduce">Get started</a>
         <a class="button" href="#citation">Cite this work</a>
       </div>
       <div class="hero-takeaway"><span class="takeaway-label">THE IDEA</span><p>Learn to select useful reference evidence during training. <br>Deploy a detector that reads only the current RGB–Thermal pair.</p></div>
@@ -40,20 +45,28 @@
 
     <section class="overview shell" aria-label="Architecture overview">
       <figure class="architecture">
-        <img src="assets/overview.svg" width="1200" height="610" alt="Temporal Teacher with Selective Temporal Fusion supervises a current-pair Student through feature and query-replay distillation.">
-        <figcaption><a class="figure-link" href="assets/overview.svg">Open full-size diagram</a><span>Framework overview.</span> A trainable temporal Teacher and a current-pair Student learn jointly. STF and the auxiliary training branches are used on the Teacher side; Student inference keeps the dual-stream detector architecture.</figcaption>
+        <a class="figure-image-link" href="assets/figures/architecture@2x.webp" target="_blank" rel="noopener" aria-label="Open the overall architecture at full resolution"><img src="assets/figures/architecture.webp" srcset="assets/figures/architecture.webp 1600w, assets/figures/architecture@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="895" fetchpriority="high" alt="Overall architecture from the manuscript: a temporal Teacher with STF and recoverability supervision transfers feature and query representations to a current-pair Student."></a>
+        <figcaption><div class="figure-actions"><a href="assets/figures/architecture@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/architecture.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><span>Overall architecture.</span> The Teacher reads current and reference RGB–Thermal pairs during joint training. TFD and CQD transfer its representations to the Student, which requires only the current pair at inference.</figcaption>
       </figure>
     </section>
 
     <section class="section shell intro" aria-labelledby="motivation-title">
       <div><p class="eyebrow">MOTIVATION</p><h2 id="motivation-title">Reference evidence<br>needs a choice.</h2></div>
       <div class="body-copy"><p>Tiny targets offer limited visual evidence. A reference RGB–Thermal pair may retain useful object information, but changes in viewpoint, visibility and modality appearance can make reference features unreliable.</p><p>Recoverability-KD combines two correspondence routes with a spatial selector. It learns where to read reference features and how much temporal information to add, then transfers Teacher representations to a current-pair Student.</p></div>
+      <figure class="paper-figure reference-figure">
+        <a class="figure-image-link" href="assets/figures/reference-current@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the current and reference image examples"><img src="assets/figures/reference-current.webp" srcset="assets/figures/reference-current.webp 1600w, assets/figures/reference-current@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="980" loading="lazy" decoding="async" alt="Three examples of reference RGB, current RGB, reference Thermal and current Thermal images, showing differences in viewpoint and scene content."></a>
+        <figcaption><div class="figure-actions"><a href="assets/figures/reference-current@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/reference-current.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><strong>Why reference evidence needs selection.</strong> Reference and current pairs can have similar views, substantial viewpoint changes or little shared scene content. These examples illustrate the input conditions; they are not an alignment result.</figcaption>
+      </figure>
     </section>
 
     <section class="section tinted" id="method" aria-labelledby="method-title">
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2 id="method-title">Selective Temporal Fusion</h2></div><a class="text-link" href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/method.md">Implementation details </a></div>
         <p class="section-lead">Two ways to find a reference location. One spatial decision about what to use.</p>
+        <figure class="paper-figure method-figure">
+          <a class="figure-image-link" href="assets/figures/stf@2x.webp" target="_blank" rel="noopener" aria-label="Open the STF architecture at full resolution"><img src="assets/figures/stf.webp" srcset="assets/figures/stf.webp 1600w, assets/figures/stf@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="813" loading="lazy" decoding="async" alt="STF RGB branch: RGB and Thermal-guided correspondence routes sample reference RGB values; a spatial gate weights the two reads and a null option before residual fusion."></a>
+          <figcaption><div class="figure-actions"><a href="assets/figures/stf@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/stf.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><strong>Selective Temporal Fusion.</strong> Both routes read the same reference RGB feature tensor at different estimated locations. A three-way spatial selector controls the two contributions and the null option. The Thermal branch follows the same design with the modalities exchanged.</figcaption>
+        </figure>
         <div class="method-grid">
           <article class="method-card blue"><span class="card-index">MATCH</span><h3>Two correspondence routes</h3><div class="route-line"><span class="route-tag">RGB</span><span>Current RGB <b>→</b> Reference RGB</span></div><div class="route-line"><span class="route-tag teal">RGB + T</span><span>Current RGB <b>→</b> Current Thermal<br><b>→</b> Reference Thermal <b>→</b> Reference RGB</span></div><p>Query–Key similarities estimate where to read. The complementary modality helps locate evidence in the same reference modality.</p></article>
           <article class="method-card teal-card"><span class="card-index">READ</span><h3>Read the same reference</h3><div class="read-visual" aria-hidden="true"><span>RGB route</span><span>Thermal-guided route</span><i>↘</i><i>↙</i><strong>Reference RGB Value</strong></div><p>Bilinear sampling reads reference RGB features at the two estimated locations. The two reads share their source Value tensor.</p></article>
@@ -63,6 +76,30 @@
         <div class="distillation-grid"><article><span class="small-label">FEATURE DISTILLATION</span><h3>TFD</h3><p>GT-guided Gaussian masks emphasize object regions when matching Teacher and Student Thermal P5 features.</p></article><article><span class="small-label">OBJECT REPRESENTATION DISTILLATION</span><h3>CQD</h3><p>Selected Teacher queries are replayed through the Student decoder using current Student memory, then matched to Teacher decoded targets.</p></article></div>
         <p class="attribution">Built on RT-DETR and distillation ideas from V2I-DETR. CQD uses a local query-replay adaptation. <a href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/provenance.md">Source attribution </a></p>
       </div>
+    </section>
+
+    <section class="section shell" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h2 id="results-title">Detections, side by side</h2></div><a class="text-link" href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/figures.md">All manuscript figures ↗</a></div>
+      <p class="section-lead">Detector, distillation and reference-screening comparisons on RGBTDronePerson.</p>
+      <figure class="paper-figure result-figure">
+        <a class="figure-image-link" href="assets/figures/qualitative-comparison@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the qualitative detector comparison"><img src="assets/figures/qualitative-comparison.webp" srcset="assets/figures/qualitative-comparison.webp 1600w, assets/figures/qualitative-comparison@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="736" loading="lazy" decoding="async" alt="Two scenes comparing Ground Truth, COXNet, Dual-stream RT-DETR and Ours. Green boxes indicate correct detections, orange missed detections and red false detections."></a>
+        <figcaption><div class="figure-actions"><a href="assets/figures/qualitative-comparison@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/qualitative-comparison.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><strong>Detector comparison.</strong> Ground Truth → COXNet → Dual-stream RT-DETR → Ours. Colors follow the original legend: green for correct detections, orange for missed detections and red for false detections.</figcaption>
+      </figure>
+      <details class="result-detail" id="distillation-results">
+        <summary><span><span class="small-label">DISTILLATION ABLATION</span><strong>TFD and CQD</strong></span><span class="expand-label" aria-hidden="true">View comparison <b>+</b></span></summary>
+        <figure class="paper-figure">
+          <a class="figure-image-link" href="assets/figures/qualitative-distillation@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the distillation comparison"><img src="assets/figures/qualitative-distillation.webp" srcset="assets/figures/qualitative-distillation.webp 1600w, assets/figures/qualitative-distillation@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth, No distillation, TFD only, CQD only and TFD plus CQD predictions on two RGBTDronePerson scenes."></a>
+          <figcaption><div class="figure-actions"><a href="assets/figures/qualitative-distillation@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/qualitative-distillation.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><strong>Distillation comparison.</strong> Ground Truth → No distillation → TFD only → CQD only → TFD+CQD. These panels show selected examples from the four training settings.</figcaption>
+        </figure>
+      </details>
+      <details class="result-detail" id="threshold-results">
+        <summary><span><span class="small-label">REFERENCE SCREENING</span><strong>15%, 12% and 10% thresholds</strong></span><span class="expand-label" aria-hidden="true">View comparison <b>+</b></span></summary>
+        <figure class="paper-figure">
+          <a class="figure-image-link" href="assets/figures/qualitative-threshold@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the reference-screening threshold comparison"><img src="assets/figures/qualitative-threshold.webp" srcset="assets/figures/qualitative-threshold.webp 1600w, assets/figures/qualitative-threshold@2x.webp 3200w" sizes="(max-width: 650px) 100vw, 1140px" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth and Dual-stream RT-DETR predictions alongside Ours with 15 percent, 12 percent and 10 percent reference-screening thresholds."></a>
+          <figcaption><div class="figure-actions"><a href="assets/figures/qualitative-threshold@2x.webp" target="_blank" rel="noopener">Enlarge figure ↗</a><a href="assets/figures/qualitative-threshold.pdf" target="_blank" rel="noopener">Original PDF ↗</a></div><strong>Reference-screening comparison.</strong> Ground Truth → Dual-stream RT-DETR → Ours (15%) → Ours (12%) → Ours (10%). Percentages refer to the support-area condition used when screening training references, not a detection-score threshold.</figcaption>
+        </figure>
+      </details>
+      <p class="figure-provenance">Figures from the manuscript under revision. Original predictions, annotations and column labels are preserved. Selected qualitative examples do not replace dataset-level evaluation.</p>
     </section>
 
     <section class="section shell" id="implementation" aria-labelledby="implementation-title">
