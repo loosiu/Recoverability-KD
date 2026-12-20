@@ -12,3 +12,5 @@ The retained `dyfclt` name is historical. Released presets use `architecture: du
 - **Reference matching:** external [MINIMA](https://github.com/LSXI7/MINIMA) and [RoMa_minima](https://github.com/LSXI7/RoMa_minima), frozen pretrained matcher; no matcher fine-tuning by Recoverability-KD.
 
 The project website uses original HTML/CSS/SVG assets and the authors' supplied manuscript figures. The figures include selected RGBTDronePerson examples; their original PDFs and lossless web previews are documented in the [figure gallery](figures.md). Full dataset files, GT annotation files, unpublished manuscript drafts, private reviewer correspondence and lab-specific run directories are not part of the public source release.
+
+The publication-page layout follows the visual references [SafeDrive](https://spa-junghokim.github.io/SafeDrive-Page/) and [Nerfies](https://nerfies.github.io/). It uses original page code and the authors' own text/figures; reference-site research content and lab logos are not copied.
