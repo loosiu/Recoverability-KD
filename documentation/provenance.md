@@ -11,4 +11,4 @@ The retained `dyfclt` name is historical. Released presets use `architecture: du
 - **Distillation:** TFD/CQD ideas from [V2I-DETR](https://arxiv.org/abs/2408.14051), with local Student query-replay adaptation. This repository does not claim that the entire distillation framework is newly invented.
 - **Reference matching:** external [MINIMA](https://github.com/LSXI7/MINIMA) and [RoMa_minima](https://github.com/LSXI7/RoMa_minima), frozen pretrained matcher; no matcher fine-tuning by Recoverability-KD.
 
-The project website uses original HTML/CSS/SVG assets. Dataset images, annotation files, unpublished manuscript drafts, private reviewer correspondence and lab-specific run directories are not part of the public source release.
+The project website uses original HTML/CSS/SVG assets and the authors' supplied manuscript figures. The figures include selected RGBTDronePerson examples; their original PDFs and lossless web previews are documented in the [figure gallery](figures.md). Full dataset files, GT annotation files, unpublished manuscript drafts, private reviewer correspondence and lab-specific run directories are not part of the public source release.
