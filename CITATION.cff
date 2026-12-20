@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software release when using the implementation."
+type: software
+title: "Recoverability-KD: Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection"
+authors:
+  - family-names: Kim
+    given-names: SiWoo
+  - family-names: An
+    given-names: SungJu
+  - family-names: An
+    given-names: Jhonghyun
+repository-code: "https://github.com/loosiu/Recoverability-KD"
+url: "https://loosiu.github.io/Recoverability-KD/"
+license: Apache-2.0

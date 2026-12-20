@@ -1,0 +1,19 @@
+{
+  "model": "official frozen MINIMA-RoMa",
+  "weights_sha256": "17f3923bd780e8f1450792706e0643f70c8864ad11bf5fd4f2b54714bac23538",
+  "dinov2_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+  "coarse_hw": [
+    560,
+    560
+  ],
+  "fine_hw": [
+    864,
+    864
+  ],
+  "native_hw": [
+    512,
+    640
+  ],
+  "symmetric": true,
+  "roma_source_revision": "1b807e62b4228f2f3664c348d296c1e1748abfa9"
+}
