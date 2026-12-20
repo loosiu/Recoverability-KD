@@ -6,7 +6,7 @@ import random
 from PIL import Image, ImageOps
 import torch
 
-from detector.data import PairedCocoDataset
+from .rgbt import PairedCocoDataset
 
 
 class TemporalDataset(PairedCocoDataset):

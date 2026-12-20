@@ -49,7 +49,7 @@ def select_student_weights(state, weights="auto"):
 def load_student(checkpoint, config=None, weights="auto"):
     import copy
     import torch
-    from detector.model import build_detector
+    from models.detector import build_detector
 
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     if config:

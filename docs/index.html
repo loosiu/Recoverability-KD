@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection. Method, manuscript figures and source code.">
+  <meta name="description" content="Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection. RGB–Thermal tiny object detection with temporal knowledge distillation.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Recoverability-KD: Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection">
   <meta property="og:description" content="A temporal Teacher transfers reference evidence to a current-pair Student for RGB–Thermal tiny object detection.">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=academic1">
+  <link rel="stylesheet" href="assets/style.css?v=academic2">
   <script src="assets/site.js" defer></script>
   <title>Recoverability-KD</title>
 </head>
@@ -41,9 +41,9 @@
       <div class="container">
         <h2 id="motivation-title">Motivation</h2>
         <figure>
-          <a class="figure-image-link" href="assets/figures/reference-current@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the reference and current image examples"><img src="assets/figures/reference-current.webp" srcset="assets/figures/reference-current.webp 1600w, assets/figures/reference-current@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="980" fetchpriority="high" alt="Three examples with reference RGB, current RGB, reference Thermal and current Thermal images, showing different viewpoints and scene content."></a>
+          <img src="assets/figures/reference-current.webp" width="1600" height="980" fetchpriority="high" alt="Three examples with reference RGB, current RGB, reference Thermal and current Thermal images, showing different viewpoints and scene content.">
           <figcaption>Reference pairs may retain useful object information, but viewpoint and scene changes can make their evidence unreliable.</figcaption>
-          <p class="figure-links"><a href="assets/figures/reference-current@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/reference-current.pdf" target="_blank" rel="noopener">PDF</a></p>
+
         </figure>
       </div>
     </section>
@@ -59,9 +59,9 @@
       <div class="container">
         <h2 id="method-title">Method</h2>
         <figure class="architecture">
-          <a class="figure-image-link" href="assets/figures/architecture@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the overall architecture"><img src="assets/figures/architecture.webp" srcset="assets/figures/architecture.webp 1600w, assets/figures/architecture@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="895" loading="lazy" decoding="async" alt="A temporal Teacher with STF and auxiliary supervision transfers representations through feature and query distillation to a current-pair Student."></a>
+          <img src="assets/figures/architecture.webp" width="1600" height="895" loading="lazy" decoding="async" alt="A temporal Teacher with STF and auxiliary supervision transfers representations through feature and query distillation to a current-pair Student.">
           <figcaption><strong>Overall architecture.</strong> The Teacher uses current and reference pairs during training. Target-Guided Feature Distillation (TFD) and Cross-View Query Distillation (CQD) transfer its representations to the Student. Student inference requires only the current pair.</figcaption>
-          <p class="figure-links"><a href="assets/figures/architecture@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/architecture.pdf" target="_blank" rel="noopener">PDF</a></p>
+
         </figure>
       </div>
     </section>
@@ -70,9 +70,9 @@
       <div class="container">
         <h2 id="stf-title">Selective Temporal Fusion</h2>
         <figure>
-          <a class="figure-image-link" href="assets/figures/stf@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the Selective Temporal Fusion architecture"><img src="assets/figures/stf.webp" srcset="assets/figures/stf.webp 1600w, assets/figures/stf@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="813" loading="lazy" decoding="async" alt="RGB correspondence and Thermal-guided correspondence read the same reference RGB values, followed by a three-way spatial gate and residual fusion."></a>
+          <img src="assets/figures/stf.webp" width="1600" height="813" loading="lazy" decoding="async" alt="RGB correspondence and Thermal-guided correspondence read the same reference RGB values, followed by a three-way spatial gate and residual fusion.">
           <figcaption>RGB and Thermal-guided correspondence estimate two locations in the same reference RGB feature map. Bilinear sampling reads the features, and a three-way spatial selector weights the two contributions and a null option before residual fusion. The Thermal branch is symmetric.</figcaption>
-          <p class="figure-links"><a href="assets/figures/stf@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/stf.pdf" target="_blank" rel="noopener">PDF</a> · <a href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/method.md">Method details</a></p>
+
         </figure>
       </div>
     </section>
@@ -81,9 +81,9 @@
       <div class="container">
         <h2 id="results-title">Qualitative Comparison</h2>
         <figure>
-          <a class="figure-image-link" href="assets/figures/qualitative-comparison@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the qualitative detector comparison"><img src="assets/figures/qualitative-comparison.webp" srcset="assets/figures/qualitative-comparison.webp 1600w, assets/figures/qualitative-comparison@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="736" loading="lazy" decoding="async" alt="Ground Truth, COXNet, Dual-stream RT-DETR and Ours detections on two RGBTDronePerson scenes."></a>
+          <img src="assets/figures/qualitative-comparison.webp" width="1600" height="736" loading="lazy" decoding="async" alt="Ground Truth, COXNet, Dual-stream RT-DETR and Ours detections on two RGBTDronePerson scenes.">
           <figcaption>Ground Truth, COXNet, Dual-stream RT-DETR and Ours on RGBTDronePerson. Green indicates correct detections, orange missed detections and red false detections.</figcaption>
-          <p class="figure-links"><a href="assets/figures/qualitative-comparison@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/qualitative-comparison.pdf" target="_blank" rel="noopener">PDF</a></p>
+
         </figure>
       </div>
     </section>
@@ -92,9 +92,9 @@
       <div class="container">
         <h2 id="distillation-title">Effect of Distillation</h2>
         <figure>
-          <a class="figure-image-link" href="assets/figures/qualitative-distillation@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the distillation comparison"><img src="assets/figures/qualitative-distillation.webp" srcset="assets/figures/qualitative-distillation.webp 1600w, assets/figures/qualitative-distillation@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth, No distillation, TFD only, CQD only and TFD plus CQD predictions on two scenes."></a>
-          <figcaption>Qualitative examples for No distillation, TFD only, CQD only and TFD+CQD. The original predictions and legend are preserved.</figcaption>
-          <p class="figure-links"><a href="assets/figures/qualitative-distillation@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/qualitative-distillation.pdf" target="_blank" rel="noopener">PDF</a></p>
+          <img src="assets/figures/qualitative-distillation.webp" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth, No distillation, TFD only, CQD only and TFD plus CQD predictions on two scenes.">
+          <figcaption>Qualitative examples for No distillation, TFD only, CQD only and TFD+CQD.</figcaption>
+
         </figure>
       </div>
     </section>
@@ -103,20 +103,20 @@
       <div class="container">
         <h2 id="threshold-title">Reference-Screening Threshold</h2>
         <figure>
-          <a class="figure-image-link" href="assets/figures/qualitative-threshold@2x.webp" target="_blank" rel="noopener" aria-label="Enlarge the reference-screening threshold comparison"><img src="assets/figures/qualitative-threshold.webp" srcset="assets/figures/qualitative-threshold.webp 1600w, assets/figures/qualitative-threshold@2x.webp 3200w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth, Dual-stream RT-DETR and Ours with 15 percent, 12 percent and 10 percent reference-screening thresholds."></a>
+          <img src="assets/figures/qualitative-threshold.webp" width="1600" height="589" loading="lazy" decoding="async" alt="Ground Truth, Dual-stream RT-DETR and Ours with 15 percent, 12 percent and 10 percent reference-screening thresholds.">
           <figcaption>Comparisons using 15%, 12% and 10% support-area thresholds for screening training references. These percentages are not detection-score thresholds.</figcaption>
-          <p class="figure-links"><a href="assets/figures/qualitative-threshold@2x.webp" target="_blank" rel="noopener">Full resolution</a> · <a href="assets/figures/qualitative-threshold.pdf" target="_blank" rel="noopener">PDF</a></p>
+
         </figure>
-        <p class="figure-note">Figures from the manuscript under revision. Selected qualitative examples do not replace dataset-level evaluation.</p>
+
       </div>
     </section>
 
     <section class="section shaded" id="data" aria-labelledby="data-title">
       <div class="container text-container">
         <h2 id="data-title">Code and Data</h2>
-        <p>The <a href="https://github.com/loosiu/Recoverability-KD">GitHub repository</a> includes <a href="https://github.com/loosiu/Recoverability-KD/tree/main/detector">Dual-stream RT-DETR</a>, <a href="https://github.com/loosiu/Recoverability-KD/blob/main/temporal/sampling.py">STF</a>, <a href="https://github.com/loosiu/Recoverability-KD/blob/main/temporal/distillation.py">TFD/CQD</a>, reference selection, and training configurations. See the <a href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/training.md">training and inference instructions</a> to get started.</p>
-        <p>Download RGBTDronePerson from the <a href="https://nnnnerd.github.io/RGBTDronePerson/">dataset authors</a> via <a href="https://drive.google.com/drive/folders/1Mi3NXQ-YG1iiIWkPbe3GQoDK68dARMN6?usp=sharing">Google Drive</a> or <a href="https://pan.baidu.com/s/10o8WMPPR7MxhpfgXBMNPQQ?pwd=rr7o">Baidu Netdisk</a> (code: <code>rr7o</code>), then follow the <a href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/data.md">data preparation guide</a>.</p>
-        <p class="availability">Trained-weight availability is documented <a href="https://github.com/loosiu/Recoverability-KD/blob/main/documentation/weights.md">in the repository</a>.</p>
+        <p>The <a href="https://github.com/loosiu/Recoverability-KD">GitHub repository</a> provides the model implementation, training configurations, and commands for training, evaluation and inference.</p>
+        <p>Download RGBTDronePerson from the <a href="https://nnnnerd.github.io/RGBTDronePerson/">dataset authors</a> via <a href="https://drive.google.com/drive/folders/1Mi3NXQ-YG1iiIWkPbe3GQoDK68dARMN6?usp=sharing">Google Drive</a> or <a href="https://pan.baidu.com/s/10o8WMPPR7MxhpfgXBMNPQQ?pwd=rr7o">Baidu Netdisk</a> (code: <code>rr7o</code>), then follow the <a href="https://github.com/loosiu/Recoverability-KD/blob/main/datasets/README.md">data preparation guide</a>.</p>
+
       </div>
     </section>
 
@@ -130,7 +130,7 @@
   year = {2026},
   url = {https://github.com/loosiu/Recoverability-KD}
 }</code></pre>
-        <div class="citation-tools"><span>Software citation; publication details will be added when available.</span><button type="button" data-copy="bibtex">Copy BibTeX</button></div>
+        <div class="citation-tools"><button type="button" data-copy="bibtex">Copy BibTeX</button></div>
       </div>
     </section>
   </main>

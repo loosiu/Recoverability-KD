@@ -51,17 +51,12 @@ h2 {
 .shaded, .footer { background: #f5f5f5; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; }
-.figure-image-link { display: block; cursor: zoom-in; }
 figcaption { margin: 18px 0 0; line-height: 1.7; text-align: left; }
 figcaption strong { color: #363636; }
-.figure-links { margin: 8px 0 0; color: #999; font-size: 13px; text-align: center; }
-.figure-links a { margin-inline: 5px; }
 .abstract-copy, .text-container { max-width: 800px; }
 .abstract-copy p { margin: 0; text-align: justify; line-height: 1.75; }
 .text-container p { margin: 0 0 18px; }
 .text-container p:last-child { margin-bottom: 0; }
-.figure-note, .availability { margin-top: 20px; color: #707070; font-size: 14px; }
-.figure-note { text-align: center; }
 pre, code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 pre { margin: 0; padding: 24px; overflow-x: auto; color: #4a4a4a; background: #f5f5f5; font-size: 14px; line-height: 1.6; }
 .citation-tools { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 12px; font-size: 13px; color: #707070; }

@@ -1,7 +1,7 @@
 import unittest
 import torch
-from temporal.sampling import RecoverabilitySampler, compose_routes, sample_coordinates
-from temporal.auxiliary import (
+from models.temporal.sampling import RecoverabilitySampler, compose_routes, sample_coordinates
+from models.temporal.auxiliary import (
     feature_ground_truth,
     warp_reference,
     selection_labels,

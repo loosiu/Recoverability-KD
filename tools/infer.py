@@ -22,7 +22,7 @@ def main():
     import torch
     from PIL import Image, ImageDraw
     from tools.release_utils import load_student
-    from detector.runtime import postprocess
+    from engine.runtime import postprocess
 
     model, cfg, categories = load_student(args.checkpoint)
     size = tuple(cfg["data"]["image_size"])

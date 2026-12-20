@@ -3,7 +3,7 @@
 import torch
 from torch import nn
 
-from .vendor.hybrid_encoder import CSPRepLayer, HybridEncoder
+from .rtdetr.hybrid_encoder import CSPRepLayer, HybridEncoder
 
 
 class DualRTDETREncoder(nn.Module):

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 def main():
     import hashlib
     import torch
-    from detector.vendor.presnet import donwload_url
+    from models.rtdetr.presnet import donwload_url
 
     dest = ROOT / "weights"
     dest.mkdir(exist_ok=True)

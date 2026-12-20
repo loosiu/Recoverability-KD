@@ -3,17 +3,15 @@
 **Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection**  
 SiWoo Kim, SungJu An, Jhonghyun An · Gachon University
 
-[Project Page](https://loosiu.github.io/Recoverability-KD/) · [Method](documentation/method.md) · [Figures](documentation/figures.md) · [Data](documentation/data.md) · [한국어](README_KO.md)
+[Project Page](https://loosiu.github.io/Recoverability-KD/) · [Dataset](https://nnnnerd.github.io/RGBTDronePerson/)
 
-Recoverability-KD jointly trains a temporal Teacher and a current-pair Student. Selective Temporal Fusion (STF) reads reference features through two correspondence routes and combines them with a spatial selector. Feature and query distillation transfer Teacher representations to the Student. **Inference uses only the current RGB–Thermal pair.**
+A temporal Teacher transfers reference information to a current-pair Student through Selective Temporal Fusion and feature/query distillation. **Inference uses only the current RGB–Thermal pair.**
 
-[![Overall architecture](docs/assets/figures/architecture.webp)](docs/assets/figures/architecture.pdf)
-
-Manuscript under revision. [STF architecture and all manuscript figures](documentation/figures.md).
+![Architecture](docs/assets/figures/architecture.webp)
 
 ## Installation
 
-Tested with Python 3.9, PyTorch 1.13.1, torchvision 0.14.1 and CUDA 11.6 on Linux.
+Python 3.9 · PyTorch 1.13.1 · torchvision 0.14.1 · CUDA 11.6
 
 ```bash
 git clone https://github.com/loosiu/Recoverability-KD.git
@@ -25,23 +23,21 @@ pip install -r requirements.txt
 python tools/download_backbone.py
 ```
 
-The backbone download provides ImageNet initialization. Trained detector checkpoints are not yet publicly hosted; see [checkpoint availability and export](documentation/weights.md).
+## Data
 
-## Dataset
-
-Download **RGBTDronePerson** from the authors' [official page](https://nnnnerd.github.io/RGBTDronePerson/): [Google Drive](https://drive.google.com/drive/folders/1Mi3NXQ-YG1iiIWkPbe3GQoDK68dARMN6?usp=sharing) / [Baidu](https://pan.baidu.com/s/10o8WMPPR7MxhpfgXBMNPQQ?pwd=rr7o) (code: `rr7o`). Keep the original filenames and Thermal-coordinate labels. The [data guide](documentation/data.md) describes the archive layout and reference selection.
+Download RGBTDronePerson from the [official dataset page](https://nnnnerd.github.io/RGBTDronePerson/) and extract it with the original filenames and annotations. See [data preparation](datasets/README.md) for the expected layout.
 
 ```bash
 python tools/prepare_data.py --raw-root /path/to/RGBTDronePerson --output data/prepared
 ```
-
-The supplied manifest retains all 4,900 training pairs: 4,245 have accepted references and 655 use current information only. Dataset files are downloaded separately.
 
 ## Training
 
 ```bash
 python tools/train.py --config configs/full.yaml --seed 0 --gpu 0 --output outputs/full_seed0
 ```
+
+The default recipe jointly trains Teacher and Student for 20 epochs from ImageNet backbone initialization. The best Student EMA checkpoint is selected by validation AP50. `--gpu` selects a physical GPU and rejects occupied devices.
 
 | Configuration | TFD | CQD |
 |---|:---:|:---:|
@@ -50,7 +46,12 @@ python tools/train.py --config configs/full.yaml --seed 0 --gpu 0 --output outpu
 | [`tfd_only.yaml`](configs/tfd_only.yaml) | ✓ | — |
 | [`cqd_only.yaml`](configs/cqd_only.yaml) | — | ✓ |
 
-All four configurations use the matched joint Teacher–Student training path. The released recipe trains for 20 epochs from ImageNet backbone initialization and selects Student EMA by validation AP50. `--gpu` selects a physical GPU; occupied devices are rejected. See [training settings and resume](documentation/training.md).
+All configurations use the same joint training pipeline. To resume, use the run's saved configuration:
+
+```bash
+python tools/train.py --config outputs/full_seed0/config.yaml --seed 0 --gpu 0 \
+  --output outputs/full_seed0 --resume outputs/full_seed0/training_state.pth
+```
 
 ## Evaluation and inference
 
@@ -62,35 +63,21 @@ python tools/infer.py --checkpoint outputs/full_seed0/best.pth \
   --output outputs/demo
 ```
 
-Use `--device cpu` for CPU evaluation or inference. Predictions use Student EMA when available. Existing Student checkpoints with disabled legacy model options remain supported.
+Student EMA weights are used when available. Add `--device cpu` for CPU inference or evaluation. Trained detector checkpoints are not currently publicly hosted.
 
-## Qualitative results
-
-[![Ground Truth, COXNet, Dual-stream RT-DETR and Ours](docs/assets/figures/qualitative-comparison.webp)](docs/assets/figures/qualitative-comparison.pdf)
-
-Green: correct detections; orange: missed detections; red: false detections. [Distillation, reference-threshold and input comparisons](documentation/figures.md) are available with full-resolution images and original PDFs.
-
-## Implementation
+## Code structure
 
 ```text
-detector/             Dual-stream RT-DETR, data loading, losses and evaluation
-temporal/             STF, auxiliary supervision and TFD/CQD
-reference_selection/  MINIMA matching and geometric reference screening
-configs/              Full and distillation ablation configurations
-tools/                Data preparation, training, evaluation and inference
-tests/                CPU correctness and checkpoint compatibility tests
-docs/                 Project page and manuscript figures
+models/       Dual-stream RT-DETR, STF and distillation
+engine/       Joint training system, optimizer and evaluation
+datasets/     RGB–Thermal loaders and reference manifest
+configs/      Training and ablation configurations
+tools/        Data preparation, training, evaluation and inference
+docs/         Project page
+tests/        Correctness and checkpoint compatibility checks
 ```
 
-Start with [`temporal/system.py`](temporal/system.py) for joint training, [`sampling.py`](temporal/sampling.py) for STF, [`auxiliary.py`](temporal/auxiliary.py) for recoverability supervision, and [`distillation.py`](temporal/distillation.py) for TFD/CQD. The current-pair detector is [`detector/model.py`](detector/model.py).
-
-## Tests
-
-```bash
-CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m unittest discover -s tests -v
-```
-
-The [CPU workflow](.github/workflows/tests.yml) runs the same suite on GitHub. Source attribution and cleanup verification are documented in [provenance](documentation/provenance.md).
+STF: [`models/temporal/sampling.py`](models/temporal/sampling.py) · Distillation: [`models/temporal/distillation.py`](models/temporal/distillation.py) · Joint training: [`engine/system.py`](engine/system.py)
 
 ## Citation
 
@@ -105,4 +92,4 @@ The [CPU workflow](.github/workflows/tests.yml) runs the same suite on GitHub. S
 
 ## Acknowledgments
 
-Built on [RT-DETR](https://github.com/lyuwenyu/RT-DETR), distillation ideas from [V2I-DETR](https://arxiv.org/abs/2408.14051), external [MINIMA](https://github.com/LSXI7/MINIMA)/[RoMa](https://github.com/LSXI7/RoMa_minima), and the [RGBTDronePerson evaluator](https://github.com/NNNNerd/mmdet-rgbtdroneperson). Code: [Apache 2.0](LICENSE). Upstream notices and separate dataset/model terms are retained in [NOTICE](NOTICE) and [third_party](third_party/).
+Built on [RT-DETR](https://github.com/lyuwenyu/RT-DETR), distillation ideas from [V2I-DETR](https://arxiv.org/abs/2408.14051), external [MINIMA](https://github.com/LSXI7/MINIMA)/[RoMa](https://github.com/LSXI7/RoMa_minima), and the [RGBTDronePerson evaluator](https://github.com/NNNNerd/mmdet-rgbtdroneperson). Licensed under [Apache 2.0](LICENSE); upstream notices are in [third_party](third_party/README.md) and [NOTICE](NOTICE).

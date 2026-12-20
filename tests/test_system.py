@@ -2,9 +2,9 @@ from copy import deepcopy
 import unittest
 from unittest.mock import patch
 import torch
-from temporal.system import TrainingSystem, projected_features, detect_projected
-from temporal.distillation import capture_detector
-from detector.model import build_detector
+from engine.system import TrainingSystem, projected_features, detect_projected
+from models.temporal.distillation import capture_detector
+from models.detector import build_detector
 
 
 def config():

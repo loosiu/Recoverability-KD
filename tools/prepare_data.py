@@ -37,7 +37,7 @@ def image_source(raw_root, split, modality, name):
 
 
 def prepare(
-    raw_root, output, manifest=ROOT / "data/reference_manifest.csv", copy_images=False
+    raw_root, output, manifest=ROOT / "datasets/reference_manifest.csv", copy_images=False
 ):
     raw_root, output, manifest = (
         Path(raw_root).resolve(),
@@ -115,7 +115,7 @@ def main():
     p.add_argument("--raw-root", type=Path, required=True)
     p.add_argument("--output", type=Path, default=ROOT / "data/prepared")
     p.add_argument(
-        "--manifest", type=Path, default=ROOT / "data/reference_manifest.csv"
+        "--manifest", type=Path, default=ROOT / "datasets/reference_manifest.csv"
     )
     p.add_argument("--copy-images", action="store_true")
     args = p.parse_args()

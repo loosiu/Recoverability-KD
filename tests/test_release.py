@@ -105,7 +105,7 @@ class ReleaseTests(unittest.TestCase):
             )
 
     def test_public_manifest_counts(self):
-        with (ROOT / "data/reference_manifest.csv").open() as stream:
+        with (ROOT / "datasets/reference_manifest.csv").open() as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(len(rows), 4900)
         self.assertEqual(sum(r["has_previous"] == "true" for r in rows), 4245)

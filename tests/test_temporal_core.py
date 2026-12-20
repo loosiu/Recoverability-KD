@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 import torch
 
-from temporal.distillation import gaussian_masks, target_guided_l1, select_cross_view
-from temporal.data import TemporalDataset, temporal_collate
+from models.temporal.distillation import gaussian_masks, target_guided_l1, select_cross_view
+from datasets.temporal import TemporalDataset, temporal_collate
 
 
 class DistillationTests(unittest.TestCase):

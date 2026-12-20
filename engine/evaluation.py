@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from pycocotools.coco import COCO
 
-from .vendor.tiny_cocoeval import COCOeval
+from .cocoeval import COCOeval
 
 
 _AREA_NAMES = ("all", "tiny", "tiny1", "tiny2", "tiny3", "small", "reasonable")

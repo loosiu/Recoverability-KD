@@ -6,8 +6,8 @@ import unittest
 
 import torch
 
-from detector.model import build_detector
-from detector.losses import build_criterion
+from models.detector import build_detector
+from models.losses import build_criterion
 from tools.release_utils import load_student
 
 

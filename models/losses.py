@@ -1,7 +1,7 @@
 """RT-DETR detection criterion used by the current-pair and temporal branches."""
 
-from .vendor.matcher import HungarianMatcher
-from .vendor.rtdetr_criterion import SetCriterion
+from .rtdetr.matcher import HungarianMatcher
+from .rtdetr.rtdetr_criterion import SetCriterion
 
 
 def build_criterion(num_classes, **legacy_mask_options):

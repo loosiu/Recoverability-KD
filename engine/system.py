@@ -6,12 +6,12 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from detector.model import build_detector
-from detector.losses import build_criterion
-from detector.training import build_optimizer
-from .sampling import TemporalPyramid
-from .auxiliary import synthetic_reference, reference_masks, auxiliary_losses
-from .distillation import (
+from models.detector import build_detector
+from models.losses import build_criterion
+from engine.training import build_optimizer
+from models.temporal.sampling import TemporalPyramid
+from models.temporal.auxiliary import synthetic_reference, reference_masks, auxiliary_losses
+from models.temporal.distillation import (
     capture_detector,
     select_cross_view,
     decode_cross_queries,
@@ -320,7 +320,7 @@ class TrainingSystem(nn.Module):
 
 def move_batch(batch, device, sizes=()):
     rgb, thermal, targets, past_rgb, past_thermal, indices = batch
-    from detector.runtime import move_targets, resize_training_batch
+    from engine.runtime import move_targets, resize_training_batch
 
     rgb = rgb.to(device)
     thermal = thermal.to(device)

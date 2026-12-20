@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 
@@ -92,7 +92,7 @@ def main():
     import numpy as np
     from PIL import Image
     import torch
-    from reference_selection.native_metrics import (
+    from tools.reference.native_metrics import (
         POLICY,
         direction_metrics,
         serial_metrics,

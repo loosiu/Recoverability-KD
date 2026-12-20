@@ -5,9 +5,9 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from .dual_encoder import DualRTDETREncoder
-from .vendor.presnet import PResNet, donwload_url
-from .vendor.rtdetr_decoder import RTDETRTransformer
+from .encoder import DualRTDETREncoder
+from .rtdetr.presnet import PResNet, donwload_url
+from .rtdetr.rtdetr_decoder import RTDETRTransformer
 
 
 class DualStreamRTDETR(nn.Module):

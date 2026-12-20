@@ -14,7 +14,7 @@ import torch
 import numpy as np
 from torch.utils.data import DataLoader
 
-from detector.runtime import (
+from engine.runtime import (
     load_config,
     seed_everything,
     seed_worker,
@@ -24,9 +24,9 @@ from detector.runtime import (
     evaluate,
     save_checkpoint,
 )
-from detector.training import ModelEMA, set_learning_rate, optimizer_summary
-from temporal.data import TemporalDataset, temporal_collate
-from temporal.system import TrainingSystem, move_batch
+from engine.training import ModelEMA, set_learning_rate, optimizer_summary
+from datasets.temporal import TemporalDataset, temporal_collate
+from engine.system import TrainingSystem, move_batch
 
 
 def dataset(config, training):

@@ -23,8 +23,8 @@ def main():
     args = p.parse_args()
     import torch
     from tools.release_utils import load_student
-    from detector.data import PairedCocoDataset
-    from detector.runtime import make_loader, evaluate
+    from datasets.rgbt import PairedCocoDataset
+    from engine.runtime import make_loader, evaluate
 
     model, cfg, categories = load_student(args.checkpoint, args.config, args.weights)
     ann = args.data_root / "annotations" / f"{args.split}.json"

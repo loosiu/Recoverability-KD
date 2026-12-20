@@ -146,7 +146,7 @@ def save_checkpoint(
 
 
 def make_dataset(config, split, training=False):
-    from .data import PairedCocoDataset
+    from datasets.rgbt import PairedCocoDataset
 
     data = config["data"]
     kwargs = dict(data[split])
@@ -157,7 +157,7 @@ def make_dataset(config, split, training=False):
 
 
 def make_loader(dataset, batch_size=2, workers=0, training=False):
-    from .data import paired_collate_fn
+    from datasets.rgbt import paired_collate_fn
 
     return torch.utils.data.DataLoader(
         dataset,
