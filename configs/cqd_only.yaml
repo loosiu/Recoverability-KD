@@ -6,15 +6,6 @@ model:
   num_decoder_layers: 6
   num_denoising: 100
   pretrained: weights/ResNet50_vd_ssld_v2_pretrained_from_paddle.pth
-  architecture: dual_rtdetr
-  use_dfca: false
-  use_sse: false
-  use_fref: false
-loss:
-  mask_weight: 0.0
-  alpha: 0.3
-  beta: 0.7
-  gamma: 0.75
 train:
   epochs: 20
   batch_size: 2
@@ -31,12 +22,10 @@ train:
     - 640
   - - 576
     - 704
-  amp: false
   output_dir: outputs/cqd_only_seed0
   optimizer_groups: rtdetr
   backbone_lr_multiplier: 0.1
   ema:
-    enabled: true
     decay: 0.9999
     warmups: 2000
 data:

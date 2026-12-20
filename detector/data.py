@@ -71,16 +71,24 @@ class PairedCocoDataset(Dataset):
             selected = all_categories
         else:
             requested = set(categories)
-            selected = [cat for cat in all_categories if cat["id"] in requested or cat["name"] in requested]
+            selected = [
+                cat
+                for cat in all_categories
+                if cat["id"] in requested or cat["name"] in requested
+            ]
             found = {cat["id"] for cat in selected} | {cat["name"] for cat in selected}
             unknown = requested - found
             if unknown:
-                raise ValueError(f"Unknown COCO categories: {sorted(map(str, unknown))}")
+                raise ValueError(
+                    f"Unknown COCO categories: {sorted(map(str, unknown))}"
+                )
         if not selected:
             raise ValueError("No categories selected")
         self.category_ids = [int(cat["id"]) for cat in selected]
         self.category_names = [str(cat["name"]) for cat in selected]
-        self.category_id_to_label = {category_id: label for label, category_id in enumerate(self.category_ids)}
+        self.category_id_to_label = {
+            category_id: label for label, category_id in enumerate(self.category_ids)
+        }
 
         self.images = coco["images"]
         self.annotations_by_image = defaultdict(list)
@@ -99,11 +107,19 @@ class PairedCocoDataset(Dataset):
             raise ValueError(f"Invalid COCO image file_name: {file_name}")
         if relative.parts and relative.parts[0] in ("thermal", "visible"):
             relative = Path(*relative.parts[1:])
-        return self.image_root / "visible" / relative, self.image_root / "thermal" / relative
+        return (
+            self.image_root / "visible" / relative,
+            self.image_root / "thermal" / relative,
+        )
 
     @staticmethod
     def _tensor(image: Image.Image):
-        return torch.from_numpy(np.array(image, dtype=np.uint8, copy=True)).permute(2, 0, 1).float().div_(255.0)
+        return (
+            torch.from_numpy(np.array(image, dtype=np.uint8, copy=True))
+            .permute(2, 0, 1)
+            .float()
+            .div_(255.0)
+        )
 
     def __getitem__(self, index):
         record = self.images[index]
@@ -131,8 +147,10 @@ class PairedCocoDataset(Dataset):
                 continue
             if box_width <= 0 or box_height <= 0:
                 continue
-            x1, y1 = max(0., x), max(0., y)
-            x2, y2 = min(float(width), x + box_width), min(float(height), y + box_height)
+            x1, y1 = max(0.0, x), max(0.0, y)
+            x2, y2 = min(float(width), x + box_width), min(
+                float(height), y + box_height
+            )
             if x2 > x1 and y2 > y1:
                 boxes.append([x1, y1, x2, y2])
                 labels.append(self.category_id_to_label[ann["category_id"]])
@@ -150,36 +168,65 @@ class PairedCocoDataset(Dataset):
             thermal = thermal.crop(bounds)
             cropped_boxes, cropped_labels = [], []
             for (x1, y1, x2, y2), label in zip(boxes, labels):
-                x1 = max(0., min(float(crop_width), x1 - left))
-                y1 = max(0., min(float(crop_height), y1 - top))
-                x2 = max(0., min(float(crop_width), x2 - left))
-                y2 = max(0., min(float(crop_height), y2 - top))
+                x1 = max(0.0, min(float(crop_width), x1 - left))
+                y1 = max(0.0, min(float(crop_height), y1 - top))
+                x2 = max(0.0, min(float(crop_width), x2 - left))
+                y2 = max(0.0, min(float(crop_height), y2 - top))
                 if x2 > x1 and y2 > y1:
                     cropped_boxes.append([x1, y1, x2, y2])
                     cropped_labels.append(label)
             boxes, labels = cropped_boxes, cropped_labels
-            transform = torch.tensor([[1., 0., -left], [0., 1., -top], [0., 0., 1.]]) @ transform
+            transform = (
+                torch.tensor([[1.0, 0.0, -left], [0.0, 1.0, -top], [0.0, 0.0, 1.0]])
+                @ transform
+            )
             width, height = crop_width, crop_height
 
         if self.training and random.random() < self.flip_prob:
             visible = ImageOps.mirror(visible)
             thermal = ImageOps.mirror(thermal)
             boxes = [[width - x2, y1, width - x1, y2] for x1, y1, x2, y2 in boxes]
-            transform = torch.tensor([[-1., 0., float(width)], [0., 1., 0.], [0., 0., 1.]]) @ transform
+            transform = (
+                torch.tensor(
+                    [[-1.0, 0.0, float(width)], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+                )
+                @ transform
+            )
 
         output_height, output_width = self.image_size
-        visible = visible.resize((output_width, output_height), Image.Resampling.BILINEAR)
-        thermal = thermal.resize((output_width, output_height), Image.Resampling.BILINEAR)
-        transform = torch.tensor([[output_width / width, 0., 0.], [0., output_height / height, 0.], [0., 0., 1.]]) @ transform
+        visible = visible.resize(
+            (output_width, output_height), Image.Resampling.BILINEAR
+        )
+        thermal = thermal.resize(
+            (output_width, output_height), Image.Resampling.BILINEAR
+        )
+        transform = (
+            torch.tensor(
+                [
+                    [output_width / width, 0.0, 0.0],
+                    [0.0, output_height / height, 0.0],
+                    [0.0, 0.0, 1.0],
+                ]
+            )
+            @ transform
+        )
 
         normalized = []
         for x1, y1, x2, y2 in boxes:
-            normalized.append([(x1 + x2) / (2 * width), (y1 + y2) / (2 * height),
-                               (x2 - x1) / width, (y2 - y1) / height])
+            normalized.append(
+                [
+                    (x1 + x2) / (2 * width),
+                    (y1 + y2) / (2 * height),
+                    (x2 - x1) / width,
+                    (y2 - y1) / height,
+                ]
+            )
         target = {
             "boxes": torch.tensor(normalized, dtype=torch.float32).reshape(-1, 4),
             "labels": torch.tensor(labels, dtype=torch.int64),
-            "orig_size": torch.tensor([original_height, original_width], dtype=torch.int64),
+            "orig_size": torch.tensor(
+                [original_height, original_width], dtype=torch.int64
+            ),
             "size": torch.tensor([output_height, output_width], dtype=torch.int64),
             "image_id": torch.tensor(record["id"], dtype=torch.int64),
             "transform": transform,

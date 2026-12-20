@@ -5,20 +5,20 @@ This distribution includes adaptations of RT-DETR by lyuwenyu et al.
 Upstream revision: 29320b6fd828f8e0987a71426cf2d961b09dfed7.
 Original source: https://github.com/lyuwenyu/RT-DETR
 RT-DETR is licensed under the Apache License, Version 2.0.
-Original notices are retained in dyfclt/vendor/ and third_party/RT-DETR-LICENSE.
+Original notices are retained in detector/vendor/ and third_party/RT-DETR-LICENSE.
 
 The RGBTDronePerson tiny-object evaluator is adapted from the official
 QFDet/RGBTDronePerson implementation, incorporating the COCO API evaluator
 by Piotr Dollar and Tsung-Yi Lin (2015). Apache 2.0 and COCO Simplified BSD
 notices are retained in third_party/. See third_party/README.md.
 
-The internal dyfclt Python namespace is retained for checkpoint compatibility.
-Recoverability-KD presets use architecture=dual_rtdetr with DFCA, SSE and FRef
-disabled. This release does not claim authorship of the RT-DETR framework,
+The detector implementation is limited to Dual-stream RT-DETR.
+This release does not claim authorship of the RT-DETR framework,
 MINIMA/RoMa matcher or the benchmark evaluator.
 
 TFD and CQD are based on V2I-DETR distillation ideas. The local CQD uses a
 separate Student query-replay decoding pass; see documentation/method.md.
 
-MINIMA/RoMa, DINOv2, dataset images and dataset annotations are external
-dependencies with their own licenses. They are not redistributed here.
+MINIMA/RoMa, DINOv2 and the full dataset are external dependencies with
+their own licenses. Selected manuscript figures containing dataset imagery
+are included; dataset files and GT annotation files are not redistributed.

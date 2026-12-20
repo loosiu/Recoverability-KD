@@ -1,8 +1,14 @@
 # Source provenance
 
-The `dyfclt/` and `temporal/` packages and `tools/train_v2i.py` were copied unchanged from the completed experiment source snapshot. [`source_sha256.json`](source_sha256.json) records the exact copied file hashes. New release-only entry points resolve paths, prepare references and expose evaluation/inference without changing model mathematics. CPU tests cover correspondence composition, shared Value reads, null identity, synthetic supervision, detached KD targets, decoder query identity and initialization/gradient separation.
+The public release contains the Dual-stream RT-DETR detector (`detector/`), STF and distillation (`temporal/`), reference selection, and reproducible entry points. Current implementation file hashes are recorded in [`source_sha256.json`](source_sha256.json).
 
-The retained `dyfclt` name is historical. Released presets use `architecture: dual_rtdetr`, `use_dfca: false`, `use_sse: false`, `use_fref: false`. Legacy modules are retained because model imports and checkpoint compatibility depend on the package layout; they are not contributions of the STF experiments.
+## Release cleanup
+
+The [pre-cleanup source snapshot](https://github.com/loosiu/Recoverability-KD/tree/bf46fe0c2a290d2fb14c4e311cb35cc060969f5f) preserves the original experiment implementation and its file hashes. The cleaned release removes inactive DFCA/SSE/FRef branches, spectral-analysis utilities, mask-loss code, unused training helpers and obsolete options. The historical package is renamed to `detector/`, and the training engine is `tools/train_engine.py`. Owned Python code is consistently formatted; upstream vendor source is retained.
+
+Validation compared the original and cleaned detector on CPU with seeds 0, 1 and 2: initialization tensors, state-dict keys, parameter order, RNG state, predicted logits/boxes, detection losses, gradients and optimizer groups matched exactly. The existing trained Student EMA export loaded strictly and produced identical logits/boxes. These are functional cleanup checks, not additional training runs or a claim of new benchmark results. A full 20-epoch rerun of the packaged entry point is not part of release validation.
+
+Old checkpoint dictionaries are accepted when their legacy model modules were disabled. Enabled alternative architectures are rejected rather than silently changed. Detector checkpoint state keys and serialized training-state fields are preserved. KD and auxiliary execution order is retained, including matched No-KD controls.
 
 ## Upstream basis
 

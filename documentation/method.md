@@ -42,4 +42,4 @@ The history fraction is the fraction of batch samples with accepted references. 
 
 ## Scope of contributions
 
-The recoverability-oriented feature reader, complementary correspondence composition, spatial D/A/null selection and known-transform auxiliary training are implemented in `temporal/`. The RT-DETR backbone, hybrid encoder primitives, decoder, detection matching/losses and benchmark evaluator are adapted dependencies. The retained historical `dyfclt` namespace includes inactive legacy branches; all released presets explicitly disable DFCA/SSE/FRef.
+The recoverability-oriented feature reader, complementary correspondence composition, spatial D/A/null selection and known-transform auxiliary training are implemented in `temporal/`. The RT-DETR backbone, hybrid encoder primitives, decoder, detection matching/losses and benchmark evaluator are adapted dependencies. The current-pair detector is in `detector/`; unrelated experimental model branches are excluded from the release.

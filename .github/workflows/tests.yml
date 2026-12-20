@@ -1,0 +1,36 @@
+name: CPU tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: pip
+      - name: Install CPU runtime
+        run: |
+          python -m pip install torch==1.13.1+cpu torchvision==0.14.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Run correctness and compatibility tests
+        run: python -m unittest discover -s tests -v
+      - name: Check entry points
+        run: |
+          python tools/train.py --help
+          python tools/evaluate.py --help
+          python tools/infer.py --help
+          python tools/export_student.py --help

@@ -18,7 +18,7 @@
 | Checkpoint | Best validation AP50, Student EMA |
 | EMA | Decay 0.9999, warmups 2,000 |
 
-TFD weight 1, CQD weight 5, correspondence auxiliary weight 0.1, selector auxiliary weight 0.1. KD terms are multiplied by the batch fraction with accepted references. The native loop is [`tools/train_v2i.py`](../tools/train_v2i.py); [`tools/train.py`](../tools/train.py) supplies portable paths and single-GPU allocation.
+TFD weight 1, CQD weight 5, correspondence auxiliary weight 0.1, selector auxiliary weight 0.1. KD terms are multiplied by the batch fraction with accepted references. The native loop is [`tools/train_engine.py`](../tools/train_engine.py); [`tools/train.py`](../tools/train.py) supplies portable paths and single-GPU allocation.
 
 ## Run
 
@@ -39,6 +39,13 @@ python tools/train.py --config configs/full.yaml --seed 0 --gpu 0 \
 ```
 
 Resume requires the identical effective configuration. `training_state.pth` includes both networks, optimizer, EMA, RNG and STF. `best.pth`/`last.pth` are Student checkpoints. `teacher_last.pth` contains final raw Teacher/STF weights and is not a validation-best EMA Teacher checkpoint.
+
+For runs started before the code cleanup, use the run's saved configuration when resuming. The current presets omit inactive historical options, and the resume check compares configuration contents strictly:
+
+```bash
+python tools/train.py --config outputs/full_seed0/config.yaml --seed 0 --gpu 0 \
+  --output outputs/full_seed0 --resume outputs/full_seed0/training_state.pth
+```
 
 ## Student evaluation
 
