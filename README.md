@@ -3,7 +3,7 @@
 **Recoverability-Guided Temporal Fusion for RGB–T Tiny Object Detection**  
 SiWoo Kim, SungJu An, Jhonghyun An · Gachon University
 
-[Project Page](https://loosiu.github.io/Recoverability-KD/) · [Dataset](https://nnnnerd.github.io/RGBTDronePerson/)
+[Project Page](https://loosiu.github.io/Recoverability-KD/) · [Pretrained Model](weights/README.md) · [Dataset](https://nnnnerd.github.io/RGBTDronePerson/)
 
 A temporal Teacher transfers reference information to a current-pair Student through Selective Temporal Fusion and feature/query distillation. **Inference uses only the current RGB–Thermal pair.**
 
@@ -55,15 +55,18 @@ python tools/train.py --config outputs/full_seed0/config.yaml --seed 0 --gpu 0 \
 
 ## Evaluation and inference
 
-```bash
-python tools/evaluate.py --checkpoint outputs/full_seed0/best.pth --output outputs/full_seed0/eval
+Download the Full model (15%, seed 0, best validation-AP50 Student EMA at epoch 20) and run:
 
-python tools/infer.py --checkpoint outputs/full_seed0/best.pth \
+```bash
+git lfs pull --include="weights/full/seed0.pth"
+python tools/evaluate.py --checkpoint weights/full/seed0.pth --output outputs/full_seed0/eval
+
+python tools/infer.py --checkpoint weights/full/seed0.pth \
   --rgb /path/to/current_rgb.jpg --thermal /path/to/current_thermal.jpg \
   --output outputs/demo
 ```
 
-Student EMA weights are used when available. Add `--device cpu` for CPU inference or evaluation. Best-EMA checkpoints for Full (15%) and the matched no-KD control, seeds 0–4, are available in [model weights](weights/README.md). Files use Git LFS; each is about 325 MiB.
+Add `--device cpu` for CPU inference or evaluation. The single released checkpoint uses Git LFS and is about 325 MiB. See [model details and verification](weights/README.md) for its historical validation protocol and metrics; this checkpoint does not represent the five-seed mean.
 
 ## Code structure
 
