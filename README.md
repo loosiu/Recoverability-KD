@@ -14,7 +14,7 @@ A temporal Teacher transfers reference information to a current-pair Student thr
 Python 3.9 · PyTorch 1.13.1 · torchvision 0.14.1 · CUDA 11.6
 
 ```bash
-git clone https://github.com/loosiu/Recoverability-KD.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/loosiu/Recoverability-KD.git
 cd Recoverability-KD
 python3.9 -m venv .venv
 source .venv/bin/activate
@@ -63,7 +63,7 @@ python tools/infer.py --checkpoint outputs/full_seed0/best.pth \
   --output outputs/demo
 ```
 
-Student EMA weights are used when available. Add `--device cpu` for CPU inference or evaluation. Trained detector checkpoints are not currently publicly hosted.
+Student EMA weights are used when available. Add `--device cpu` for CPU inference or evaluation. Best-EMA checkpoints for Full (15%) and the matched no-KD control, seeds 0–4, are available in [model weights](weights/README.md). Files use Git LFS; each is about 325 MiB.
 
 ## Code structure
 

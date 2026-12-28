@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "device": "NVIDIA RTX A5000",
+  "physical_gpu_index": 1,
+  "physical_gpu_uuid": "GPU-c1faf7b9-2a34-010b-9739-4712a6f089a2",
+  "torch": "1.13.1+cu116",
+  "all_ten_exports_tensor_and_strict_model_load_verified": true,
+  "representative_forward_checks": [
+    {
+      "arm": "full",
+      "seed": 0,
+      "checkpoint": "weights/full/seed0.pth",
+      "export_sha256": "c61ae4c4065953851e5e84d03ce0af460f7ab3cfbaeea7c4d81c118493fd6d9b",
+      "shape": [
+        1,
+        3,
+        512,
+        640
+      ],
+      "output_differences": {
+        "pred_logits": {
+          "max_absolute": 0.0,
+          "shape": [
+            1,
+            300,
+            3
+          ],
+          "bit_identical": true
+        },
+        "pred_boxes": {
+          "max_absolute": 0.0,
+          "shape": [
+            1,
+            300,
+            4
+          ],
+          "bit_identical": true
+        }
+      }
+    },
+    {
+      "arm": "no_kd",
+      "seed": 0,
+      "checkpoint": "weights/no_kd/seed0.pth",
+      "export_sha256": "e409f96f413f111d3c2344279cd6dd0e71a9e0e742542096d352f9c29819a932",
+      "shape": [
+        1,
+        3,
+        512,
+        640
+      ],
+      "output_differences": {
+        "pred_logits": {
+          "max_absolute": 0.0,
+          "shape": [
+            1,
+            300,
+            3
+          ],
+          "bit_identical": true
+        },
+        "pred_boxes": {
+          "max_absolute": 0.0,
+          "shape": [
+            1,
+            300,
+            4
+          ],
+          "bit_identical": true
+        }
+      }
+    }
+  ],
+  "peak_allocated_bytes": 830312448,
+  "scope": "Serialization/implementation equivalence only; no accuracy remeasurement, training or checkpoint reselection."
+}
