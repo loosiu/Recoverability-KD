@@ -55,7 +55,7 @@ python tools/train.py --config outputs/full_seed0/config.yaml --seed 0 --gpu 0 \
 
 ## Evaluation and inference
 
-Best-EMA checkpoints for **Full (15%) and matched No-KD, seeds 0–4**, are available in [model weights](weights/README.md). For example:
+The default example uses **Full (15%), seed 0**, with the validation-best Student EMA from epoch 20:
 
 ```bash
 git lfs pull --include="weights/full/seed0.pth"
@@ -66,7 +66,7 @@ python tools/infer.py --checkpoint weights/full/seed0.pth \
   --output outputs/demo
 ```
 
-Add `--device cpu` for CPU inference or evaluation. All ten original-supervision checkpoints use Git LFS and are about 325 MiB each. The [download table](weights/README.md) lists every seed, selected epoch, metric and checksum. These reproduce the historical five-seed results; revised-loss runs are separate.
+Add `--device cpu` for CPU inference or evaluation. **All five seeds of Full and matched No-KD**, with per-seed results and mean ± sample standard deviation, are available in [GitHub Releases](https://github.com/loosiu/Recoverability-KD/releases/tag/original-five-seed-v1). Seed 0 is a fixed usage example, not a substitute for the five-seed results.
 
 ## Code structure
 
