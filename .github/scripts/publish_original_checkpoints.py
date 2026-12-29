@@ -121,18 +121,37 @@ Full seed0 is the default README example because it is the first seed; it is not
 def publish(folder):
     assert os.environ.get('GITHUB_REPOSITORY') == REPOSITORY
     assert os.environ.get('GH_TOKEN'), 'Missing workflow authentication'
-    endpoint = 'repos/' + REPOSITORY + '/releases/tags/' + TAG
-    existing = subprocess.run(['gh', 'api', endpoint], capture_output=True, text=True)
-    if existing.returncode:
+    rows = fetch_manifest()['checkpoints']
+    csv_files = [folder / 'per_seed_metrics.csv', folder / 'summary_metrics.csv']
+    expected = {f"{r['arm']}_seed{r['seed']}.pth": (r['bytes'], r['sha256']) for r in rows}
+    expected.update({p.name: (p.stat().st_size, digest(p)) for p in csv_files})
+    list_endpoint = 'repos/' + REPOSITORY + '/releases?per_page=100'
+    def find_release():
+        releases = json.loads(subprocess.check_output(['gh', 'api', list_endpoint], text=True))
+        matches = [r for r in releases if r['tag_name'] == TAG]
+        assert len(matches) <= 1
+        return matches[0] if matches else None
+    release = find_release()
+    if release is None:
         subprocess.run(['gh', 'release', 'create', TAG, '--repo', REPOSITORY, '--target', SOURCE_COMMIT,
                         '--draft', '--title', 'Original five-seed checkpoints', '--notes-file', str(folder / 'RELEASE_NOTES.md')], check=True)
-    assets = sorted(folder.glob('*.pth')) + [folder / 'per_seed_metrics.csv', folder / 'summary_metrics.csv']
-    assert len(assets) == 12
-    subprocess.run(['gh', 'release', 'upload', TAG, '--repo', REPOSITORY, '--clobber'] + [str(p) for p in assets], check=True)
+        release = find_release()
+    assert release is not None
+    # Drafts can have no published Git tag yet; look them up by release ID.
+    endpoint = 'repos/' + REPOSITORY + '/releases/' + str(release['id'])
+    existing = {a['name']: a for a in release['assets']}
+    def matches(asset, size, value):
+        return asset and asset['state'] == 'uploaded' and asset['size'] == size and (
+            not asset.get('digest') or asset['digest'] == 'sha256:' + value)
+    missing = [name for name, (size, value) in expected.items() if not matches(existing.get(name), size, value)]
+    if missing:
+        if any(name.endswith('.pth') for name in missing):
+            prepare(folder)
+        subprocess.run(['gh', 'release', 'upload', TAG, '--repo', REPOSITORY, '--clobber'] +
+                       [str(folder / name) for name in missing], check=True)
     remote = json.loads(subprocess.check_output(['gh', 'api', endpoint], text=True))
-    expected = {p.name: p.stat().st_size for p in assets}
-    assert {a['name']: a['size'] for a in remote['assets']} == expected
-    assert all(a['state'] == 'uploaded' for a in remote['assets'])
+    assert {a['name'] for a in remote['assets']} == set(expected)
+    assert all(matches(a, *expected[a['name']]) for a in remote['assets'])
     subprocess.run(['gh', 'release', 'edit', TAG, '--repo', REPOSITORY, '--draft=false', '--latest',
                     '--notes-file', str(folder / 'RELEASE_NOTES.md')], check=True)
     print('Published', PUBLIC_URL, flush=True)
