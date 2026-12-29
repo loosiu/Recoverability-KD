@@ -55,7 +55,7 @@ python tools/train.py --config outputs/full_seed0/config.yaml --seed 0 --gpu 0 \
 
 ## Evaluation and inference
 
-Download the Full model (15%, seed 0, best validation-AP50 Student EMA at epoch 20) and run:
+Best-EMA checkpoints for **Full (15%) and matched No-KD, seeds 0–4**, are available in [model weights](weights/README.md). For example:
 
 ```bash
 git lfs pull --include="weights/full/seed0.pth"
@@ -66,7 +66,7 @@ python tools/infer.py --checkpoint weights/full/seed0.pth \
   --output outputs/demo
 ```
 
-Add `--device cpu` for CPU inference or evaluation. The single released checkpoint uses Git LFS and is about 325 MiB. See [model details and verification](weights/README.md) for its historical validation protocol and metrics; this checkpoint does not represent the five-seed mean.
+Add `--device cpu` for CPU inference or evaluation. All ten original-supervision checkpoints use Git LFS and are about 325 MiB each. The [download table](weights/README.md) lists every seed, selected epoch, metric and checksum. These reproduce the historical five-seed results; revised-loss runs are separate.
 
 ## Code structure
 
