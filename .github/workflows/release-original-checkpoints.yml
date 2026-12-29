@@ -1,0 +1,31 @@
+name: Publish original five-seed checkpoints
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-original-checkpoints.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: original-five-seed-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'loosiu/Recoverability-KD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - name: Prepare original weights and per-seed results
+        run: python3 .github/scripts/publish_original_checkpoints.py
+      - name: Publish verified Release assets
+        run: python3 .github/scripts/publish_original_checkpoints.py --publish
+        env:
+          GH_TOKEN: ${{ github.token }}
